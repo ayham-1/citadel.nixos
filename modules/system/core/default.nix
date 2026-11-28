@@ -1,17 +1,17 @@
-{self, ...}: {
-  flake.citadel.modules.core = {
-    pkgs,
-    sops-nix,
-    ...
-  }: let
-    modules = with self.citadel.modules.core; [
-      motd
-      users
-      nix-settings
-      locale
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.citadel-core = {pkgs, ...}: let
+    modules = with self.nixosModules; [
+      citadel-core-motd
+      citadel-core-users
+      citadel-core-nix-settings
+      citadel-core-locale
     ];
   in {
-    imports = [sops-nix.nixosModules.sops] ++ modules;
+    imports = [inputs.sops-nix.nixosModules.sops] ++ modules;
 
     boot.tmp.useTmpfs = true;
 
@@ -42,7 +42,6 @@
       nettools
       nh
       nixos-anywhere
-      p7zip-rar
       pass
       pwgen
       rsync

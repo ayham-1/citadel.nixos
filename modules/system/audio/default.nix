@@ -1,11 +1,10 @@
 {...}: {
-  flake.citadel.modules.audio = {pkgs, ...}: {
+  flake.nixosModules.citadel-audio = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       playerctl
       pavucontrol
       pulseaudioFull
       pipewire
-      pipewire.jack
       pulsemixer
       qpwgraph
     ];
@@ -15,7 +14,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
   };

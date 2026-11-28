@@ -1,5 +1,5 @@
 {...}: {
-  flake.citadel.modules.boot.disks.uefi-encrypted = {
+  flake.nixosModules.citadel.boot.disks.uefi-encrypted = {
     lib,
     config,
     ...

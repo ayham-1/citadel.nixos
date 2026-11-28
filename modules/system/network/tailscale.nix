@@ -1,5 +1,5 @@
 {...}: {
-  flake.citadel.modules.network.tailscale = {
+  flake.nixosModules.citadel-network-tailscale = {
     config,
     lib,
     pkgs,

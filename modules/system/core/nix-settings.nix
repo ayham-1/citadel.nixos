@@ -1,11 +1,11 @@
 {self, ...}: {
-  flake.citadel.modules.core.nix-settings = {
+  flake.nixosModules.citadel-core-nix-settings = {
     pkgs,
     lib,
     ...
   }: let
-    modules = with self.citadel.modules.core; [
-      users.cremator
+    modules = with self.nixosModules; [
+      citadel-core-users-cremator
     ];
   in {
     imports = modules;

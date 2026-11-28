@@ -1,10 +1,10 @@
 {self, ...}: {
-  flake.citadel.modules.network = {pkgs, ...}: let
-    modules = with self.citadel.modules.network; [
-      tailscale
-      firewall
-      wlans
-      lans
+  flake.nixosModules.citadel-network = {pkgs, ...}: let
+    modules = with self.nixosModules; [
+      citadel-network-tailscale
+      citadel-network-firewall
+      citadel-network-wlans
+      citadel-network-lans
     ];
   in {
     imports = modules;
@@ -16,6 +16,13 @@
         plugins = with pkgs; [
           networkmanager-openvpn
         ];
+
+        ethernet.macAddress = "random";
+
+        wifi = {
+          macAddress = "random";
+          powersave = false;
+        };
       };
 
       nameservers = ["1.1.1.1" "8.8.8.8"];

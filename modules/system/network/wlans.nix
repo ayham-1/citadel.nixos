@@ -1,5 +1,5 @@
 {...}: {
-  flake.citadel.modules.network.wlans = {
+  flake.nixosModules.citadel-network-wlans = {
     config,
     lib,
     pkgs,

@@ -1,5 +1,5 @@
 {...}: {
-  flake.citadel.modules.network.firewall = {
+  flake.nixosModules.citadel-network-firewall = {
     config,
     lib,
     pkgs,
@@ -7,6 +7,7 @@
   }: {
     networking.firewall = {
       enable = true;
+      allowPing = false;
       backend = "firewalld";
       allowedTCPPorts = [];
       allowedUDPPorts = [];
