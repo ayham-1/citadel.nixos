@@ -1,7 +1,7 @@
 {self, ...}: {
-  flake.nixosModules.citadel.boot = {lib, ...}: let
-    modules = with self.citadel.boot.disks; [
-      uefi-encrypted
+  flake.nixosModules.citadel-boot = {lib, ...}: let
+    modules = with self.nixosModules; [
+      citadel-boot-disks-uefi-encrypted
     ];
   in {
     imports = modules;

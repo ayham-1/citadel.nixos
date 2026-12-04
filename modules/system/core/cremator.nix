@@ -5,7 +5,7 @@
     config,
     ...
   }: {
-    sops.secrets."users/ayham/password".neededForUsers = true;
+    sops.secrets."users/cremator/password".neededForUsers = true;
 
     users = {
       # the 'cremator' is responsible for nix store management,
@@ -19,9 +19,9 @@
           shell = pkgs.bash;
           isNormalUser = true;
 
-          hashedPasswordFile = config.sops.secrets."users/ayham/password".path;
+          hashedPasswordFile = config.sops.secrets."users/cremator/password".path;
 
-          extraGroups = ["networkmanager"];
+          extraGroups = ["networkmanager" "video" "input" "seat" "audio"];
         };
       };
       groups.cremator = {};

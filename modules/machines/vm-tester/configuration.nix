@@ -8,11 +8,10 @@
     };
     boot.loader.grub.device = "nodev";
 
-    # Optional test user so you can log in inside the VM
     users.users.testuser = {
       isNormalUser = true;
       group = "testuser";
-      extraGroups = ["networkmanager"];
+      extraGroups = ["networkmanager" "wheel"];
       initialPassword = "test";
     };
     users.groups.testuser = {};
