@@ -16,6 +16,11 @@
 
       citadel-features-git
       citadel-features-gpg
+      citadel-features-ssh
+
+      citadel-features-kitty
+
+      citadel-development
     ];
   };
 }
