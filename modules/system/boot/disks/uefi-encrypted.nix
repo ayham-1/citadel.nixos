@@ -1,9 +1,12 @@
-{...}: {
+{inputs, ...}: {
   flake.nixosModules.citadel-boot-disks-uefi-encrypted = {
     lib,
     config,
     ...
   }: {
+    imports = [
+      inputs.disko.nixosModules.disko
+    ];
     options = {
       citadel.disk.encrypted.uefi = {
         enable = lib.mkEnableOption "Citadel: Encrypted Disk UEFI config";

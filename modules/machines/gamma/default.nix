@@ -1,0 +1,34 @@
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosConfigurations.gamma = inputs.nixpkgs.lib.nixosSystem {
+    modules = with self.nixosModules; [
+      citadel-core
+      citadel-network
+      citadel-audio
+
+      citadel-machines-gamma
+      citadel-boot
+
+      inputs.home-manager.nixosModules.home-manager
+      citadel-users-ayham
+
+      citadel-development
+
+      citadel-feature-options
+
+      citadel-feature-git
+      citadel-feature-gpg
+      citadel-feature-ssh
+      citadel-feature-fish
+
+      citadel-feature-kitty
+      citadel-feature-vim
+
+      citadel-feature-steam
+      citadel-feature-kde-connect
+    ];
+  };
+}

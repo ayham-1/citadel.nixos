@@ -1,0 +1,23 @@
+{...}: {
+  flake.nixosModules.citadel-machines-gamma = {pkgs, ...}: {
+    nixpkgs.hostPlatform = "x86_64-linux";
+
+    citadel = {
+      lans = {
+        home.enable = true;
+      };
+
+      feature = {
+        #steam.enable = true;
+        kdeconnect.enable = true;
+      };
+
+      tailscale.enable = true;
+
+      disk.encrypted.uefi = {
+        enable = true;
+        device = "/dev/sda";
+      };
+    };
+  };
+}

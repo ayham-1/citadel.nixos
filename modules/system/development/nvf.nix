@@ -12,7 +12,7 @@
       vim = {
         theme = {
           enable = true;
-          style = "darker";
+          style = "dark";
           name = lib.mkForce "gruber-darker";
         };
 
