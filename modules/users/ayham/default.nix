@@ -13,6 +13,8 @@
 
         kitty.enable = true;
 
+        fish.enable = true;
+
         gpg = {
           enable = true;
           key = "41FE9D7D43999B0A0344E4F4900E1E1A3E142065";

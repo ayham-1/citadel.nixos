@@ -1,5 +1,5 @@
 {lib, ...}: {
-  flake.nixosModules.citadel-features-gpg = {
+  flake.nixosModules.citadel-feature-gpg = {
     config,
     pkgs,
     ...

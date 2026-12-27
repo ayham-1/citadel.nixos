@@ -1,5 +1,5 @@
 {lib, ...}: {
-  flake.nixosModules.citadel-features-ssh = {
+  flake.nixosModules.citadel-feature-ssh = {
     config,
     pkgs,
     ...

@@ -1,5 +1,5 @@
 {lib, ...}: {
-  flake.nixosModules.citadel-features-git = {config, ...}: {
+  flake.nixosModules.citadel-feature-git = {config, ...}: {
     home-manager.users = lib.mkMerge (
       lib.mapAttrsToList (
         username: userCfg:

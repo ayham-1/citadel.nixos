@@ -27,6 +27,11 @@
       lans = {
         home.enable = true;
       };
+
+      feature = {
+        #steam.enable = true;
+        kdeconnect.enable = true;
+      };
     };
   };
 }

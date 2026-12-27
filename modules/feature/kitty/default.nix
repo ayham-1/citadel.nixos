@@ -1,5 +1,5 @@
 {lib, ...}: {
-  flake.nixosModules.citadel-features-kitty = {
+  flake.nixosModules.citadel-feature-kitty = {
     config,
     pkgs,
     ...

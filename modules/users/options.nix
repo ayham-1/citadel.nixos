@@ -12,6 +12,14 @@
             default = null;
           };
 
+          zsh = {
+            enable = lib.mkEnableOption "user: shell: enable zsh as default";
+          };
+
+          fish = {
+            enable = lib.mkEnableOption "user: shell: enable fish as default";
+          };
+
           kitty = {
             enable = lib.mkOption {
               type = lib.types.bool;
@@ -47,6 +55,10 @@
               type = lib.types.nullOr lib.types.str;
               default = null;
             };
+          };
+
+          kdeconnect = {
+            enable = lib.mkEnableOption "user: enable kdeconnect service";
           };
 
           ssh = {

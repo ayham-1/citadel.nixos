@@ -14,13 +14,20 @@
       inputs.home-manager.nixosModules.home-manager
       citadel-users-ayham
 
-      citadel-features-git
-      citadel-features-gpg
-      citadel-features-ssh
-
-      citadel-features-kitty
-
       citadel-development
+
+      citadel-feature-options
+
+      citadel-feature-git
+      citadel-feature-gpg
+      citadel-feature-ssh
+      citadel-feature-fish
+
+      citadel-feature-kitty
+      citadel-feature-vim
+
+      citadel-feature-steam
+      citadel-feature-kde-connect
     ];
   };
 }

@@ -9,8 +9,6 @@
       {
         sops.secrets."users/${username}/password".neededForUsers = true;
 
-        programs.fish.enable = true;
-
         users.users.${username} = {
           isNormalUser = true;
           description = config.citadel.users.${username}.description;
@@ -22,8 +20,6 @@
           openssh.authorizedKeys.keys = [
             "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBEuye7nS9bwj75Io0XnlEjyKJvX7g5zmQh2vuI2hVZ2AAAABHNzaDo= yubikey-global-ssh"
           ];
-
-          shell = pkgs.fish;
         };
 
         hardware.gpgSmartcards.enable = true;
@@ -86,26 +82,6 @@
                 "image/webp" = ["sxiv.desktop"];
               };
             };
-          };
-
-          programs.fish = {
-            enable = true;
-
-            interactiveShellInit = ''
-              #set fish_greeting # Disable greeting
-            '';
-
-            shellAliases = {
-              ll = "ls -la";
-              gs = "git status";
-            };
-
-            plugins = [
-              {
-                name = "z";
-                src = pkgs.fishPlugins.z.src;
-              }
-            ];
           };
         };
       }
