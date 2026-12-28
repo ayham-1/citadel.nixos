@@ -4,6 +4,12 @@
       kdeconnect = {
         enable = lib.mkEnableOption "Citadel: enable KDE-Connect";
       };
+
+      wm = {
+        niri = {
+          enable = lib.mkEnableOption "Citadel: enable KDE-Connect";
+        };
+      };
     };
   };
 }

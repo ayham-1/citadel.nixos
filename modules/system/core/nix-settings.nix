@@ -13,7 +13,6 @@
     nix = {
       settings = {
         sandbox = true;
-        trusted-users = ["cremator"];
         experimental-features = ["nix-command" "flakes"];
         auto-optimise-store = true;
       };
