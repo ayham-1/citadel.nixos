@@ -13,6 +13,7 @@
       citadel-core-users
       citadel-core-nix-settings
       citadel-core-locale
+      citadel-core-fonts
     ];
   in {
     imports = [inputs.sops-nix.nixosModules.sops] ++ modules;
@@ -30,6 +31,11 @@
 
       programs.bash.completion.enable = true;
       programs.zsh.enableCompletion = true;
+
+      services.earlyoom = {
+        enable = true;
+        enableNotifications = true;
+      };
 
       environment.systemPackages = with pkgs; [
         age

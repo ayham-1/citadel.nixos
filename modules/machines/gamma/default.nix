@@ -6,6 +6,7 @@
   flake.nixosConfigurations.gamma = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       citadel-system-options
+      citadel-system-security
       citadel-core
       citadel-network
       citadel-audio
