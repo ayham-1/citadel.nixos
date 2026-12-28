@@ -44,6 +44,7 @@
         adminIdentities = ["unix-user:cremator"];
       };
     };
+    system.tools.nixos-rebuild.enableRun0Elevation = true;
 
     # lets cremator copy locally built systems to this machine
     nix.settings.trusted-users = ["cremator"];
