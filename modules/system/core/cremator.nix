@@ -22,6 +22,10 @@
           hashedPasswordFile = config.sops.secrets."users/cremator/password".path;
 
           extraGroups = ["networkmanager" "video" "input" "seat" "audio"];
+
+          openssh.authorizedKeys.keys = [
+            "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBEuye7nS9bwj75Io0XnlEjyKJvX7g5zmQh2vuI2hVZ2AAAABHNzaDo= yubikey-global-ssh"
+          ];
         };
       };
       groups.cremator = {};

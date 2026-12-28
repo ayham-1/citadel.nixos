@@ -10,15 +10,13 @@
       };
 
       feature = {
-        #steam.enable = true;
         kdeconnect.enable = true;
       };
 
       system = {
         sshd.enable = true;
+        tailscale.enable = true;
       };
-
-      tailscale.enable = true;
 
       disk.encrypted.uefi = {
         enable = true;

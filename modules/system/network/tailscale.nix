@@ -5,11 +5,7 @@
     pkgs,
     ...
   }: {
-    options = {
-      citadel.tailscale.enable = lib.mkEnableOption "Citadel: Tailscale Network";
-    };
-
-    config = lib.mkIf config.citadel.tailscale.enable {
+    config = lib.mkIf config.citadel.system.tailscale.enable {
       services = {
         tailscale = {
           enable = true;

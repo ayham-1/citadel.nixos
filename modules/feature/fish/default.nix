@@ -8,6 +8,10 @@
   in {
     programs.fish.enable = lib.mkIf (fishUsers != {}) true;
 
+    environment.systemPackages = with pkgs; [
+      grc
+    ];
+
     users.users =
       lib.mapAttrs (username: _: {
         shell = pkgs.fish;
