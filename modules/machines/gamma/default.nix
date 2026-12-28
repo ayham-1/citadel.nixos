@@ -24,6 +24,7 @@
       citadel-feature-gpg
       citadel-feature-ssh
       citadel-feature-fish
+      citadel-feature-fastfetch
 
       citadel-feature-kitty
       citadel-feature-vim

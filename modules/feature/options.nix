@@ -4,6 +4,9 @@
       kdeconnect = {
         enable = lib.mkEnableOption "Citadel: enable KDE-Connect";
       };
+      fastfetch = {
+        enable = lib.mkEnableOption "Citadel: enable fastfetch";
+      };
     };
   };
 }

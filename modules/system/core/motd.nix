@@ -27,12 +27,6 @@
       enableMotdInSSHD = true;
 
       settings = {
-        weather = {
-          loc = "Berlin,Europe";
-          style = "full";
-          timeout = 10;
-        };
-
         uptime = {
           prefix = "Uptime";
         };

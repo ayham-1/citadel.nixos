@@ -11,6 +11,7 @@
 
       feature = {
         kdeconnect.enable = true;
+        fastfetch.enable = true;
       };
 
       system = {

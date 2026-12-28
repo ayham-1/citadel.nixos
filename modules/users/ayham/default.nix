@@ -18,7 +18,7 @@
         wm = {
           niri.enable = true;
           bars.quickshell.enable = true;
-          wallpaper = "../../assets/wallpaper.png";
+          wallpaper = ../../../assets/wallpaper.png;
         };
 
         gpg = {

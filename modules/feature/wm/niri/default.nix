@@ -6,6 +6,20 @@
   }: {
     environment.systemPackages = with pkgs; [
       xwayland-satellite # xwayland support
+      swaybg
+      swaylock
+      swayidle
+      wl-kbptr
+      kitty
+      mako
+      grim
+      slurp
+      wl-clipboard
+      kitty
+      wdisplays
+      qt5.qtwayland
+      swappy
+      kanshi
     ];
 
     xdg.portal = {

@@ -39,8 +39,8 @@
             };
 
             wallpaper = lib.mkOption {
-              type = lib.types.str;
-              default = "../../assets/wallpaper.png";
+              type = lib.types.path;
+              default = ../../assets/wallpaper.png;
             };
           };
 
