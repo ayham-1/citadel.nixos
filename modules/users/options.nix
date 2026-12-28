@@ -40,7 +40,7 @@
 
             wallpaper = lib.mkOption {
               type = lib.types.str;
-              default = "../../../assets/wallpaper.png";
+              default = "../../assets/wallpaper.png";
             };
           };
 
