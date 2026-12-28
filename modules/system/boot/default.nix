@@ -12,8 +12,8 @@
       };
 
       plymouth = {
-        enable = true;
-        theme = "tribar";
+        enable = lib.mkForce true;
+        theme = lib.mkForce "tribar";
       };
 
       # Enable "Silent boot"

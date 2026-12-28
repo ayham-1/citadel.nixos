@@ -27,6 +27,23 @@
             };
           };
 
+          wm = {
+            niri = {
+              enable = lib.mkEnableOption "Citadel: enable niri";
+            };
+
+            bars = {
+              quickshell = {
+                enable = lib.mkEnableOption "Citadel: enable quickshell";
+              };
+            };
+
+            wallpaper = lib.mkOption {
+              type = lib.types.str;
+              default = "../../../assets/wallpaper.png";
+            };
+          };
+
           gpg = {
             enable = lib.mkOption {
               type = lib.types.bool;

@@ -30,6 +30,10 @@
 
       citadel-feature-steam
       citadel-feature-kde-connect
+
+      citadel-feature-wm
+      citadel-feature-wm-niri
+      citadel-feature-wm-bars-quickshell
     ];
   };
 }
