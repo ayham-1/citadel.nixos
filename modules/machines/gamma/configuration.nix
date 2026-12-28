@@ -2,6 +2,8 @@
   flake.nixosModules.citadel-machines-gamma = {pkgs, ...}: {
     nixpkgs.hostPlatform = "x86_64-linux";
 
+    networking.hostName = "gamma";
+
     citadel = {
       lans = {
         home.enable = true;

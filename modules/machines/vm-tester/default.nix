@@ -5,6 +5,7 @@
 }: {
   flake.nixosConfigurations.vm-tester = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
+      citadel-system-options
       citadel-core
       citadel-network
       citadel-audio

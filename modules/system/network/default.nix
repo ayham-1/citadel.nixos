@@ -5,6 +5,7 @@
       citadel-network-firewall
       citadel-network-wlans
       citadel-network-lans
+      citadel-network-sshd
     ];
   in {
     imports = modules;

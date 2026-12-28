@@ -55,6 +55,11 @@
               type = lib.types.nullOr lib.types.str;
               default = null;
             };
+            authorizedKeys = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [];
+              description = "SSH public keys authorized to log in as this user.";
+            };
           };
 
           kdeconnect = {
