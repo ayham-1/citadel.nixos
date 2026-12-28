@@ -14,6 +14,10 @@
         kdeconnect.enable = true;
       };
 
+      system = {
+        sshd.enable = true;
+      };
+
       tailscale.enable = true;
 
       disk.encrypted.uefi = {
