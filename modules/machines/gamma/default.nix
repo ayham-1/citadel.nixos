@@ -30,7 +30,8 @@
       citadel-feature-kitty
       citadel-feature-vim
 
-      citadel-feature-steam
+      citadel-feature-librewolf
+
       citadel-feature-kde-connect
 
       citadel-feature-wm
