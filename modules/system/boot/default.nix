@@ -8,7 +8,7 @@
 
     boot = {
       loader = {
-        timeout = lib.mkDefault 0;
+        timeout = 5;
       };
 
       plymouth = {

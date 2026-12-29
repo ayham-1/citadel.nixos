@@ -4,6 +4,7 @@
   ...
 }: {
   flake.nixosModules.citadel-core = {
+    config,
     pkgs,
     lib,
     ...
@@ -14,6 +15,7 @@
       citadel-core-nix-settings
       citadel-core-locale
       citadel-core-fonts
+      citadel-core-impermanence
     ];
   in {
     imports = [inputs.sops-nix.nixosModules.sops] ++ modules;
