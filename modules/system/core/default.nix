@@ -82,6 +82,8 @@
         xz
         zip
         libreoffice
+        bitwarden-desktop
+        bitwarden-cli
         texliveFull
         zathura
       ];

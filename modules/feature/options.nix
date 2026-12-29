@@ -7,6 +7,9 @@
       fastfetch = {
         enable = lib.mkEnableOption "Citadel: enable fastfetch";
       };
+      steam = {
+        enable = lib.mkEnableOption "Citadel: enable steam";
+      };
     };
   };
 }

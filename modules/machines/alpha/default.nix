@@ -29,6 +29,7 @@
 
       citadel-feature-kitty
       citadel-feature-vim
+      citadel-feature-tmux
 
       citadel-feature-librewolf
 

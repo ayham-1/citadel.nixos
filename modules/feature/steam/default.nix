@@ -4,11 +4,7 @@
     pkgs,
     ...
   }: {
-    options = {
-      citadel.steam.enable = lib.mkEnableOption "Citadel: Enables Steam";
-    };
-
-    config = lib.mkIf config.citadel.steam.enable {
+    config = lib.mkIf config.citadel.feature.steam.enable {
       programs.gamemode.enable = true;
       programs.steam = {
         enable = true;

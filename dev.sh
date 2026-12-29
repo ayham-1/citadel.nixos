@@ -1,11 +1,11 @@
 #!/bin/sh
 
-tmux new-session -s nixos   -n code -d
+tmux new-session -s nixos -n code -d
 
-tmux new-window  -t nixos:2 -n run
-tmux new-window  -t nixos:3 -n build
-tmux new-window  -t nixos:4 -n files
-tmux new-window  -t nixos:5 -n git
+tmux new-window -t nixos:2 -n run
+tmux new-window -t nixos:3 -n build
+tmux new-window -t nixos:4 -n files
+tmux new-window -t nixos:5 -n git
 
 tmux send-keys -t 'code' 'nvim' Enter
 

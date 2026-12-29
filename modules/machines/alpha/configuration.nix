@@ -18,6 +18,17 @@
       system = {
         sshd.enable = true;
         tailscale.enable = true;
+
+        core = {
+          lockOnYubikeyDisconnect = true;
+          allowedUnfree = {
+            enable = true;
+            packages = [
+              "steam-unwrapped"
+              "steam"
+            ];
+          };
+        };
       };
 
       disk.encrypted.uefi = {
