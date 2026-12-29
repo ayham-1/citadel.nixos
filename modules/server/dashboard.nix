@@ -40,19 +40,86 @@
       ];
       services = let
         cfg = config.citadel.server;
-      in
-        lib.optionals (cfg.enable && cfg.vaultwarden.enable) [
-          {
-            Apps = [
+      in [
+        {
+          Apps =
+            lib.optionals (cfg.enable && cfg.vaultwarden.enable) [
               {
                 Vaultwarden = {
                   href = "https://${cfg.hostName}:${toString cfg.vaultwarden.httpsPort}";
                   siteMonitor = "http://127.0.0.1:${toString cfg.vaultwarden.port}";
                 };
               }
+            ]
+            ++ [
+              {
+                GlancesUI = {
+                  href = "https://${cfg.hostName}:${toString cfg.glances.httpsPort}";
+                };
+              }
+              {
+                "Glances" = [
+                  {
+                    "CPU" = {
+                      icon = "mdi-cpu-64-bit";
+                      href = "https://${cfg.hostName}:${toString cfg.glances.httpsPort}";
+                      siteMonitor = "http://127.0.0.1:${toString cfg.glances.port}";
+                      widget = {
+                        type = "glances";
+                        version = 5;
+                        url = "http://127.0.0.1:${toString cfg.glances.port}";
+                        metric = "cpu";
+                        chart = true;
+                        pointsLimit = 20;
+                        refreshInterval = 5000;
+                      };
+                    };
+                  }
+                  {
+                    "Memory" = {
+                      icon = "memory.png";
+                      widget = {
+                        type = "glances";
+                        version = 5;
+                        url = "http://127.0.0.1:${toString cfg.glances.port}";
+                        metric = "memory";
+                        chart = true;
+                        pointsLimit = 20;
+                        refreshInterval = 5000;
+                      };
+                    };
+                  }
+                  {
+                    "Containers" = {
+                      icon = "docker.png";
+                      widget = {
+                        type = "glances";
+                        version = 5;
+                        url = "http://127.0.0.1:${toString cfg.glances.port}";
+                        metric = "containers";
+                        chart = false;
+                        refreshInterval = 5000;
+                      };
+                    };
+                  }
+                  {
+                    "Processes" = {
+                      icon = "mdi-application-cog";
+                      widget = {
+                        type = "glances";
+                        version = 5;
+                        url = "http://127.0.0.1:${toString cfg.glances.port}";
+                        metric = "process";
+                        chart = false;
+                        refreshInterval = 5000;
+                      };
+                    };
+                  }
+                ];
+              }
             ];
-          }
-        ];
+        }
+      ];
     };
 
     # Password-protected access from the tailnet
@@ -104,12 +171,15 @@
       binPath = "${session}";
     };
 
-    # The browser may only open the dashboard
+    # The browser may only open the dashboards
     programs.chromium = {
       enable = true;
       extraOpts = {
         URLBlocklist = ["*"];
-        URLAllowlist = ["127.0.0.1:8082"];
+        URLAllowlist = [
+          "127.0.0.1:8082"
+          "${config.citadel.server.hostName}:${toString config.citadel.server.glances.httpsPort}"
+        ];
         DeveloperToolsAvailability = 2;
       };
     };

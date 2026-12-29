@@ -10,6 +10,7 @@
     imports = with self.nixosModules; [
       citadel-server-options
       citadel-server-vaultwarden
+      citadel-server-glances
     ];
 
     config = lib.mkIf cfg.enable {

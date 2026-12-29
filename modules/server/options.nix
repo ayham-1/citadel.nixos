@@ -32,6 +32,24 @@
         description = "Application user name to fixed UID.";
       };
 
+      glances = {
+        enable = mkEnableOption "Citadel: Glances";
+        uid = mkOption {
+          type = types.int;
+          default = 852;
+        };
+        port = mkOption {
+          type = types.port;
+          default = 8084;
+          description = "Local port of the container.";
+        };
+        httpsPort = mkOption {
+          type = types.port;
+          default = 9003;
+          description = "LAN port served by Caddy.";
+        };
+      };
+
       vaultwarden = {
         enable = mkEnableOption "Citadel: Vaultwarden";
         uid = mkOption {
