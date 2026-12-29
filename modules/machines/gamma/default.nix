@@ -37,6 +37,9 @@
       citadel-feature-wm
       citadel-feature-wm-niri
       citadel-feature-wm-bars-quickshell
+
+      citadel-server
+      citadel-server-dashboard
     ];
   };
 }

@@ -17,11 +17,23 @@
       system = {
         sshd.enable = true;
         tailscale.enable = true;
+
+        core = {
+          lockOnYubikeyDisconnect = true;
+        };
       };
 
       disk.encrypted.uefi = {
         enable = true;
         device = "/dev/sda";
+      };
+
+      server = {
+        enable = true;
+        hostName = "gamma.gentoo-leaffish.ts.net";
+
+        vaultwarden.enable = true;
+        # vaultwarden.signupsAllowed = true; # only while creating your account
       };
     };
   };

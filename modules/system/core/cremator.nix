@@ -16,7 +16,7 @@
         root.hashedPassword = "!"; # no root password login
 
         "cremator" = {
-          description = "Maintains the Citadel Realm.";
+          description = "Maintainer of the Citadel Realm.";
           group = "cremator";
 
           shell = pkgs.bash;
@@ -36,11 +36,10 @@
 
     security.pam.services = lib.genAttrs ["polkit-1" "login" "su"] (name: {
       rules.auth.cremator-skip-u2f = {
-        # runs just before pam_u2f and jumps over it for cremator
         order = config.security.pam.services.${name}.rules.auth.u2f.order - 5;
         control = "[success=1 default=ignore]";
         modulePath = "${config.security.pam.package}/lib/security/pam_succeed_if.so";
-        args = ["quiet" "user" "=" "cremator"];
+        args = ["quiet" "user" "in" "cremator:kiosk"];
       };
     });
 

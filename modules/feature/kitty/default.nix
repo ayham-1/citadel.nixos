@@ -12,7 +12,6 @@
               programs.kitty = {
                 enable = true;
                 enableGitIntegration = true;
-                environment = {"LS_COLORS" = "1";};
                 settings = {
                   shell = "fish";
 

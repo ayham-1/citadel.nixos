@@ -1,0 +1,125 @@
+{...}: {
+  flake.nixosModules.citadel-server-dashboard = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
+    services.homepage-dashboard = {
+      enable = true;
+      listenPort = 8082;
+      allowedHosts = "127.0.0.1:8082,${config.citadel.server.hostName}";
+      widgets = [
+        {
+          resources = {
+            cpu = true;
+            cputemp = true;
+            memory = true;
+            disk = "/";
+            network = true;
+            uptime = true;
+          };
+        }
+        {
+          datetime.format = {
+            locale = "de";
+            timeStyle = "long";
+            dateStyle = "long";
+          };
+        }
+        {
+          openmeteo = {
+            label = "Magdeburg";
+            latitude = 52.1205;
+            longitude = 11.6276;
+            timezone = "Europe/Berlin";
+            units = "metric";
+            cache = 5;
+          };
+        }
+      ];
+      services = let
+        cfg = config.citadel.server;
+      in
+        lib.optionals (cfg.enable && cfg.vaultwarden.enable) [
+          {
+            Apps = [
+              {
+                Vaultwarden = {
+                  href = "https://${cfg.hostName}:${toString cfg.vaultwarden.httpsPort}";
+                  siteMonitor = "http://127.0.0.1:${toString cfg.vaultwarden.port}";
+                };
+              }
+            ];
+          }
+        ];
+    };
+
+    # Password-protected access from the tailnet
+    # The secret holds one line: DASH_HASH=<output of `caddy hash-password`>
+    sops.secrets."caddy/env" = {};
+    services.caddy = {
+      enable = true;
+      environmentFile = config.sops.secrets."caddy/env".path;
+      virtualHosts."https://${config.citadel.server.hostName}:443".extraConfig = ''
+        ${lib.optionalString (!lib.hasSuffix ".ts.net" config.citadel.server.hostName) "tls internal"}
+        basic_auth {
+          admin {$DASH_HASH}
+        }
+        reverse_proxy 127.0.0.1:8082
+      '';
+    };
+    services.firewalld.zones.tailscale.ports = [
+      {
+        port = 443;
+        protocol = "tcp";
+      }
+    ];
+    #networking.firewall.interfaces.tailscale0.allowedTCPPorts = [8443];
+
+    # Kiosk: unprivileged user with its own password
+    sops.secrets."users/kiosk/password".neededForUsers = true;
+    users.users.kiosk = {
+      isNormalUser = true;
+      group = "kiosk";
+      hashedPasswordFile = config.sops.secrets."users/kiosk/password".path;
+    };
+    users.groups.kiosk = {};
+
+    # "Kiosk dashboard" session on the login screen
+    programs.uwsm.enable = true;
+    programs.uwsm.waylandCompositors.kiosk = let
+      browser = pkgs.writeShellScript "kiosk-browser" ''
+        # tell uwsm the compositor is ready
+        ${lib.getExe pkgs.uwsm} finalize
+        exec ${lib.getExe pkgs.ungoogled-chromium} --ozone-platform=wayland \
+          --kiosk --noerrdialogs http://127.0.0.1:8082
+      '';
+      session = pkgs.writeShellScript "kiosk-session" ''
+        exec ${lib.getExe pkgs.cage} -d -s -- ${browser}
+      '';
+    in {
+      prettyName = "Kiosk dashboard";
+      comment = "Server dashboard only";
+      binPath = "${session}";
+    };
+
+    # The browser may only open the dashboard
+    programs.chromium = {
+      enable = true;
+      extraOpts = {
+        URLBlocklist = ["*"];
+        URLAllowlist = ["127.0.0.1:8082"];
+        DeveloperToolsAvailability = 2;
+      };
+    };
+
+    # Never sleep
+    systemd.targets = {
+      sleep.enable = false;
+      suspend.enable = false;
+      hibernate.enable = false;
+      hybrid-sleep.enable = false;
+    };
+  };
+}
