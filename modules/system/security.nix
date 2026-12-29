@@ -1,5 +1,9 @@
-{...}: {
-  flake.nixosModules.citadel-system-security = {...}: {
+{lib, ...}: {
+  flake.nixosModules.citadel-system-security = {
+    config,
+    pkgs,
+    ...
+  }: {
     environment.memoryAllocator.provider = "libc";
 
     # Setup firewall
@@ -8,7 +12,6 @@
 
     # General Hardening
     security.forcePageTableIsolation = true;
-    security.sudo.enable = true;
     #security.audit.enable = true;
     #security.auditd.enable = true;
     security.rtkit.enable = true;
@@ -20,7 +23,6 @@
     boot.tmp.useTmpfs = true;
 
     # Network Hardening
-    networking.networkmanager.ethernet.macAddress = "permanent";
     networking.networkmanager.wifi.macAddress = "random";
 
     # Kernel Hardening
@@ -55,13 +57,17 @@
       udev.packages = with pkgs; [yubikey-personalization];
       yubikey-agent.enable = true;
     };
+
+    services.gnome.gcr-ssh-agent.enable = false;
+
     security.pam.services = {
       login.u2fAuth = true;
-      sudo.u2fAuth = true;
+      polkit-1.u2fAuth = true;
 
       greetd.u2fAuth = true;
       gdm-password.u2fAuth = true;
     };
+
     security.pam.u2f = {
       enable = true;
 
@@ -92,7 +98,7 @@
 
     services.udev.extraRules =
       lib.mkIf
-      config.citadel.security.lockOnYubikeyDisconnect ''
+      config.citadel.system.core.lockOnYubikeyDisconnect ''
         ACTION=="remove",\
          ENV{ID_BUS}=="usb",\
          ENV{ID_MODEL_ID}=="0407",\
