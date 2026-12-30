@@ -31,9 +31,8 @@
     services.resolved = {
       enable = true;
       settings.Resolve = {
-        DNSSEC = "true";
-        DNSOverTLS = "true"; # Use "opportunistic" if a campus/VPN resolver lacks strict DoT
-        Domains = ["~."];
+        DNSSEC = "allow-downgrade";
+        DNSOverTLS = "opportunistic";
         FallbackDNS = ["1.1.1.1#one.one.one.one" "1.0.0.1#one.one.one.one"];
       };
     };
