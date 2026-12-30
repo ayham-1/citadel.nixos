@@ -214,7 +214,7 @@
                         Mod {
                           accent: "${c.base0E}"
                           maxWidth: 220
-                          text: root.player ? (root.player.isPlaying ? "▶ " : "⏸ ") + root.player.trackTitle : ""
+                          text: root.player ? (root.player.isPlaying ? "▶ " : "⏸ ") + root.player.trackArtist + " - " + root.player.trackTitle : ""
                           tip: root.player ? root.player.identity + "\n" + root.player.trackArtist : ""
                           onClicked: root.player.togglePlaying()
                           onWheel: d => d > 0 ? root.player.next() : root.player.previous()
@@ -254,7 +254,7 @@
                           id: clockMod
                           property bool alt: false
                           accent: "${c.base07}"
-                          text: Qt.formatDateTime(clock.date, alt ? "dddd, MMMM dd, yyyy (HH:mm)" : "HH:mm")
+                          text: Qt.formatDateTime(clock.date, alt ? "dddd, MMMM dd, yyyy (HH:mm:ss)" : "HH:mm:ss")
                           onClicked: b => {
                             if (b === Qt.RightButton) alt = !alt
                             else { grid.shift = 0; calendar.visible = !calendar.visible }

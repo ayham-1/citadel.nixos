@@ -33,8 +33,13 @@
         hostName = "gamma.gentoo-leaffish.ts.net";
 
         vaultwarden.enable = true;
+        # vaultwarden.signupsAllowed = true;
+
         glances.enable = true;
-        # vaultwarden.signupsAllowed = true; # only while creating your account
+
+        beetsFlask.enable = true;
+        navidrome.enable = true;
+        octoFiesta.enable = true;
       };
     };
   };

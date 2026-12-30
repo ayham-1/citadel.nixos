@@ -81,11 +81,15 @@
         whois
         xz
         zip
+
         libreoffice
         bitwarden-desktop
         bitwarden-cli
         texliveFull
         zathura
+        thunar
+        supersonic
+        eduvpn-client
       ];
 
       # common sops config

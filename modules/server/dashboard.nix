@@ -51,6 +51,27 @@
                 };
               }
             ]
+            ++ lib.optionals (cfg.enable && cfg.navidrome.enable) [
+              {
+                Music = [
+                  {
+                    Navidrome = {
+                      href = "https://${cfg.hostName}:${toString cfg.navidrome.httpsPort}";
+                      siteMonitor = "http://127.0.0.1:${toString cfg.navidrome.port}";
+                    };
+                  }
+                ];
+              }
+            ]
+            ++ lib.optionals (cfg.enable && cfg.beetsFlask.enable) [
+              {
+                Import = [
+                  {
+                    Beets.href = "https://${cfg.hostName}:${toString cfg.beetsFlask.httpsPort}";
+                  }
+                ];
+              }
+            ]
             ++ [
               {
                 GlancesUI = {

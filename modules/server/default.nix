@@ -11,6 +11,9 @@
       citadel-server-options
       citadel-server-vaultwarden
       citadel-server-glances
+      citadel-server-beets-flask
+      citadel-server-navidrome
+      citadel-server-octo-fiesta
     ];
 
     config = lib.mkIf cfg.enable {
@@ -23,6 +26,7 @@
       services.tailscale.permitCertUid = "caddy";
 
       users.groups.${cfg.group}.gid = cfg.gid;
+      users.groups.${cfg.music.group}.gid = cfg.music.gid;
 
       # One locked account per application. Reachable only with run0.
       users.users =
@@ -40,7 +44,15 @@
 
       # 0700 keeps applications out of each other's data despite the shared group
       systemd.tmpfiles.rules =
-        ["d ${cfg.dataDir} 0755 root root -"]
+        [
+          "d ${cfg.dataDir} 0755 root root -"
+          # group-writable only when beets-flask manages it
+          "d ${cfg.music.dir} ${
+            if cfg.beetsFlask.enable
+            then "2770"
+            else "2750"
+          } ${cfg.music.owner} ${cfg.music.group} -"
+        ]
         ++ lib.concatMap (name: [
           "d ${cfg.dataDir}/${name} 0700 ${name} ${cfg.group} -"
           "Z ${cfg.dataDir}/${name} - ${name} ${cfg.group} -"
