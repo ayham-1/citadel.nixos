@@ -90,7 +90,11 @@
         thunar
         supersonic
         eduvpn-client
+        fzf
       ];
+
+      # perfect is no one
+      services.flatpak.enable = true;
 
       # common sops config
       sops = {

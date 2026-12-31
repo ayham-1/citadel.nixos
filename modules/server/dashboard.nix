@@ -51,6 +51,14 @@
                 };
               }
             ]
+            ++ lib.optionals (cfg.enable && cfg.gitea.enable) [
+              {
+                Gitea = {
+                  href = "https://${cfg.hostName}:${toString cfg.gitea.httpsPort}";
+                  siteMonitor = "http://127.0.0.1:${toString cfg.gitea.port}";
+                };
+              }
+            ]
             ++ lib.optionals (cfg.enable && cfg.navidrome.enable) [
               {
                 Music = [

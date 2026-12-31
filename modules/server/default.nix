@@ -9,6 +9,7 @@
   in {
     imports = with self.nixosModules; [
       citadel-server-options
+      citadel-server-gitea
       citadel-server-vaultwarden
       citadel-server-glances
       citadel-server-beets-flask

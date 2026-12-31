@@ -33,7 +33,10 @@
         hostName = "gamma.gentoo-leaffish.ts.net";
 
         vaultwarden.enable = true;
-        # vaultwarden.signupsAllowed = true;
+        vaultwarden.signupsAllowed = true;
+
+        gitea.enable = true;
+        gitea.signupsAllowed = true;
 
         glances.enable = true;
 

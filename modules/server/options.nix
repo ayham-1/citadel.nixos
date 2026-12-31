@@ -1,6 +1,40 @@
 {...}: {
-  flake.nixosModules.citadel-server-options = {lib, ...}: let
-    inherit (lib) mkEnableOption mkOption types;
+  flake.nixosModules.citadel-server-options = {
+    lib,
+    config,
+    ...
+  }: let
+    inherit (lib) mkEnableOption mkOption types literalExpression;
+    cfg = config.citadel.server;
+
+    # Fixed slot per name, used for UIDs/GIDs and ports.
+    # Disabled services leave gaps. Never renumber or reuse a slot.
+    offsets = {
+      server = 0; # shared primary group
+      gitea = 1;
+      glances = 2;
+      navidrome = 3;
+      octoFiesta = 4;
+      beetsFlask = 5;
+      vaultwarden = 6;
+      music = 10; # music group
+    };
+
+    # Option whose default is cfg.<base> + offsets.<name>
+    mkAuto = type: base: name: description:
+      mkOption {
+        inherit type description;
+        default = cfg.${base} + offsets.${name};
+        defaultText = literalExpression "config.citadel.server.${base} + ${toString offsets.${name}}";
+      };
+
+    # Options shared by every service
+    mkService = name: label: {
+      enable = mkEnableOption "Citadel: ${label}";
+      uid = mkAuto types.int "baseId" name "UID of the ${label} user.";
+      port = mkAuto types.port "basePort" name "Local port of the container.";
+      httpsPort = mkAuto types.port "baseHttpsPort" name "LAN port served by Caddy.";
+    };
   in {
     options.citadel.server = {
       enable = mkEnableOption "Citadel: self-hosted applications";
@@ -14,15 +48,29 @@
         type = types.str;
         default = "/data/server";
       };
+
+      baseId = mkOption {
+        type = types.int;
+        default = 850;
+        description = "Start of the UID/GID range.";
+      };
+      basePort = mkOption {
+        type = types.port;
+        default = 8082;
+        description = "Start of the local port range.";
+      };
+      baseHttpsPort = mkOption {
+        type = types.port;
+        default = 9001;
+        description = "Start of the LAN HTTPS port range.";
+      };
+
       group = mkOption {
         type = types.str;
         default = "citadel-server";
         description = "Primary group of all application users.";
       };
-      gid = mkOption {
-        type = types.int;
-        default = 850;
-      };
+      gid = mkAuto types.int "baseId" "server" "GID of the shared group.";
 
       # Filled in by the application modules, not by hosts
       accounts = mkOption {
@@ -30,24 +78,6 @@
         default = {};
         internal = true;
         description = "Application user name to fixed UID.";
-      };
-
-      glances = {
-        enable = mkEnableOption "Citadel: Glances";
-        uid = mkOption {
-          type = types.int;
-          default = 852;
-        };
-        port = mkOption {
-          type = types.port;
-          default = 8084;
-          description = "Local port of the container.";
-        };
-        httpsPort = mkOption {
-          type = types.port;
-          default = 9003;
-          description = "LAN port served by Caddy.";
-        };
       };
 
       music = {
@@ -65,85 +95,41 @@
           type = types.str;
           default = "citadel-music";
         };
-        gid = mkOption {
-          type = types.int;
-          default = 860;
-        };
+        gid = mkAuto types.int "baseId" "music" "GID of the music group.";
       };
 
-      navidrome = {
-        enable = mkEnableOption "Citadel: Navidrome";
-        uid = mkOption {
-          type = types.int;
-          default = 853;
+      gitea =
+        mkService "gitea" "Gitea"
+        // {
+          signupsAllowed = mkOption {
+            type = types.bool;
+            default = false;
+          };
         };
-        port = mkOption {
-          type = types.port;
-          default = 4533;
-        };
-        httpsPort = mkOption {
-          type = types.port;
-          default = 9004;
-        };
-      };
 
-      octoFiesta = {
-        enable = mkEnableOption "Citadel: Octo-Fiesta";
-        uid = mkOption {
-          type = types.int;
-          default = 854;
-        };
-        port = mkOption {
-          type = types.port;
-          default = 8085;
-        };
-        httpsPort = mkOption {
-          type = types.port;
-          default = 9005;
-        };
-        storageMode = mkOption {
-          type = types.enum ["Cache" "Permanent"];
-          default = "Permanent";
-        };
-      };
+      glances = mkService "glances" "Glances";
 
-      beetsFlask = {
-        enable = mkEnableOption "Citadel: beets-flask music importer";
-        uid = mkOption {
-          type = types.int;
-          default = 855;
-        };
-        port = mkOption {
-          type = types.port;
-          default = 5001;
-        };
-        httpsPort = mkOption {
-          type = types.port;
-          default = 9006;
-        };
-      };
+      navidrome = mkService "navidrome" "Navidrome";
 
-      vaultwarden = {
-        enable = mkEnableOption "Citadel: Vaultwarden";
-        uid = mkOption {
-          type = types.int;
-          default = 851;
+      octoFiesta =
+        mkService "octoFiesta" "Octo-Fiesta"
+        // {
+          storageMode = mkOption {
+            type = types.enum ["Cache" "Permanent"];
+            default = "Permanent";
+          };
         };
-        port = mkOption {
-          type = types.port;
-          default = 8083;
-          description = "Local port of the container.";
+
+      beetsFlask = mkService "beetsFlask" "beets-flask music importer";
+
+      vaultwarden =
+        mkService "vaultwarden" "Vaultwarden"
+        // {
+          signupsAllowed = mkOption {
+            type = types.bool;
+            default = false;
+          };
         };
-        httpsPort = mkOption {
-          type = types.port;
-          default = 9002;
-          description = "LAN port served by Caddy.";
-        };
-        signupsAllowed = mkOption {
-          type = types.bool;
-          default = false;
-        };
-      };
     };
   };
 }
